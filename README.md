@@ -5,12 +5,8 @@
 
   {{PROJECT_NAME}}        Name of the project
   {{TAGLINE}}             One-line description
-  {{GITHUB_USER}}         GitHub username or organization
-  {{REPO_NAME}}           Repository name
-  {{DEFAULT_BRANCH}}      Usually main
+  REPO_NAME           Repository name
   {{CI_WORKFLOW_FILE}}    e.g. tests.yml
-  {{AUTHOR_NAME}}         Your name
-  {{AUTHOR_URL}}          Link to your profile or portfolio
 
   Remove the <!-- hint --> comments before publishing.
 -->
@@ -53,10 +49,12 @@ This repository contains **only the {{frontend / backend / library / CLI}}**. It
 
 ## Built with
 
-<!-- Swap in your own stack. Shield URLs are at the bottom of this file. -->
-![{{TECH_1}}][tech-1-shield]
-![{{TECH_2}}][tech-2-shield]
-![{{TECH_3}}][tech-3-shield]
+![React][react-shield]
+![TypeScript][ts-shield]
+![Vite][vite-shield]
+![Vitest][vitest-shield]
+![Docker][docker-shield]
+
 
 ## Features
 
@@ -69,23 +67,23 @@ This repository contains **only the {{frontend / backend / library / CLI}}**. It
 
 ## Prerequisites
 
-- {{Runtime or tool, with minimum version, e.g. Node.js 20+}}
+- Node.js 20+
 - {{Any external service that must be running}}
 
 ## Installation
 
 ```sh
 # Clone the repository
-git clone https://github.com/{{GITHUB_USER}}/{{REPO_NAME}}.git
+git clone https://github.com/erikpersson0884/REPO_NAME.git
 
 # Navigate into the project directory
-cd {{REPO_NAME}}
+cd REPO_NAME
 
 # Install dependencies
-{{install command, e.g. npm install}}
+npm install
 
 # Start the project
-{{start command, e.g. npm run dev}}
+npm run dev
 ```
 
 The app runs on {{http://localhost:PORT}}. {{Any notes, e.g. proxying or default credentials.}}
@@ -94,6 +92,7 @@ The app runs on {{http://localhost:PORT}}. {{Any notes, e.g. proxying or default
 
 <!-- Delete this section if nothing is configurable. -->
 Using a `.env` file is {{optional / required}}. Copy `.env.example` to `.env` to change the defaults.
+
 
 | Variable | Default | Description |
 |---|---|---|
@@ -104,21 +103,44 @@ Using a `.env` file is {{optional / required}}. Copy `.env.example` to `.env` to
 
 | Command | What it does |
 |---|---|
-| `{{dev command}}` | {{Start the dev server}} |
-| `{{build command}}` | {{Build for production}} |
-| `{{test command}}` | {{Run the tests}} |
-| `{{coverage command}}` | {{Run tests with a coverage report}} |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build the application for production |
+| `npm run lint` | Check the codebase for linting errors |
+| `npm run preview` | Preview the production build locally |
+| `npm run test` | Run the test suite |
+| `npm run test:watch` | Run the tests in watch mode |
+| `npm run test:coverage` | Run the tests and generate a coverage report |
+| `npm run test:coverage:watch` | Run the tests with coverage in watch mode |
 
 # Testing
 
-Tests use {{test framework}}. They cover {{what is covered, e.g. API layer, utilities, components}}.
+Tests use [Vitest](https://vitest.dev/) with a JSDOM environment and
+`@testing-library/jest-dom` for DOM assertions. The test suite covers the
+application components and user interface behavior.
+
+Run the tests once:
 
 ```sh
-{{coverage command}}
+npm run test
 ```
 
-<!-- Optional: explain how the coverage badge is updated. -->
-The coverage badge is updated by a GitHub Actions workflow on every push to `{{DEFAULT_BRANCH}}`.
+Run the tests in watch mode while developing:
+
+```sh
+npm run test:watch
+```
+
+Generate a coverage report:
+
+```sh
+npm run test:coverage
+```
+
+Generate coverage while watching for changes:
+
+```sh
+npm run test:coverage:watch
+```
 
 # Code analysis
 
@@ -186,26 +208,26 @@ Distributed under the {{LICENSE_NAME}} license. See `LICENSE` for more informati
 
 # Authors
 
-- [{{AUTHOR_NAME}}]({{AUTHOR_URL}})
+- [Erik Persson 🐦](https://github.com/erikpersson0884)
 
 # Acknowledgments
 
-- [{{Person or project}}]({{URL}}) for {{what they contributed}}
-- [{{Person or project}}]({{URL}}) for {{what they contributed}}
+- [PERSON_OR_PROJECT](URL_FOR_THE_PERSON_OR_PROJECT) for WHAT_THEY_CONTRIBUTED
+- [PERSON_OR_PROJECT](URL_FOR_THE_PERSON_OR_PROJECT) for WHAT_THEY_CONTRIBUTED
 
 
 <!-- Repo info shields -->
-[last-commit-shield]: https://img.shields.io/github/last-commit/{{GITHUB_USER}}/{{REPO_NAME}}/{{DEFAULT_BRANCH}}?style=for-the-badge&cacheSeconds=30
-[last-commit-url]: https://github.com/{{GITHUB_USER}}/{{REPO_NAME}}/commits/{{DEFAULT_BRANCH}}
+[last-commit-shield]: https://img.shields.io/github/last-commit/erikpersson0884/REPO_NAME/main?style=for-the-badge&cacheSeconds=30
+[last-commit-url]: https://github.com/erikpersson0884/REPO_NAME/commits/main
 
-[repo-size-shield]: https://img.shields.io/github/repo-size/{{GITHUB_USER}}/{{REPO_NAME}}?style=for-the-badge&cacheSeconds=60
-[repo-size-url]: https://github.com/{{GITHUB_USER}}/{{REPO_NAME}}
+[repo-size-shield]: https://img.shields.io/github/repo-size/erikpersson0884/REPO_NAME?style=for-the-badge&cacheSeconds=60
+[repo-size-url]: https://github.com/erikpersson0884/REPO_NAME
 
-[author-shield]: https://img.shields.io/badge/Author-{{AUTHOR_NAME_URL_ENCODED}}-blue?style=for-the-badge
-[author-url]: {{AUTHOR_URL}}
+[author-shield]: https://img.shields.io/badge/Author-Erik_Persson-blue?style=for-the-badge
+[author-url]: https://github.com/erikpersson0884
 
-[build-shield]: https://img.shields.io/github/actions/workflow/status/{{GITHUB_USER}}/{{REPO_NAME}}/{{CI_WORKFLOW_FILE}}?branch={{DEFAULT_BRANCH}}&style=for-the-badge
-[build-url]: https://github.com/{{GITHUB_USER}}/{{REPO_NAME}}/actions
+[build-shield]: https://img.shields.io/github/actions/workflow/status/erikpersson0884/REPO_NAME/{{CI_WORKFLOW_FILE}}?branch=main&style=for-the-badge
+[build-url]: https://github.com/erikpersson0884/REPO_NAME/actions
 
 
 <!-- Tech stack shields. Format: https://img.shields.io/badge/NAME-HEXCOLOR?logo=LOGONAME&logoColor=white&style=for-the-badge -->
@@ -215,5 +237,13 @@ Distributed under the {{LICENSE_NAME}} license. See `LICENSE` for more informati
 
 
 <!-- Test coverage shield (requires a workflow that writes .github/coverage.json to a "coverage" branch) -->
-[coverage-shield]: https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/{{GITHUB_USER}}/{{REPO_NAME}}/coverage/.github/coverage.json&style=for-the-badge&v=2
-[coverage-url]: https://github.com/{{GITHUB_USER}}/{{REPO_NAME}}/actions
+[coverage-shield]: https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/erikpersson0884/REPO_NAME/coverage/.github/coverage.json&style=for-the-badge&v=2
+[coverage-url]: https://github.com/erikpersson0884/REPO_NAME/actions
+
+
+<!-- Tech stack shields -->
+[react-shield]: https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB&style=for-the-badge
+[ts-shield]: https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white&style=for-the-badge
+[vite-shield]: https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white&style=for-the-badge
+[vitest-shield]: https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&logoColor=white&style=for-the-badge
+[docker-shield]: https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white&style=for-the-badge
